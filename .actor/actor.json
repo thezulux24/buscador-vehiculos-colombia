@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "buscador-vehiculos-colombia",
+  "title": "Buscador de vehículos Colombia",
+  "description": "Escribe un vehículo (ej: \"mazda 3 2018\") y obtén N anuncios de Carroya, Vendetunave y Autocosmos. HTTP-only, solo descarga las páginas necesarias.",
+  "version": "2.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 128
+}

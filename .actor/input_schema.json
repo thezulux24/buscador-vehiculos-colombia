@@ -1,0 +1,165 @@
+{
+  "title": "Buscador de vehículos",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Vehículo",
+      "type": "string",
+      "description": "Marca y modelo, opcionalmente con año o rango de años. Ej: \"mazda 3 2018\", \"toyota hilux 2015-2020\", \"yamaha nmax\", \"chevrolet spark gt\".",
+      "editor": "textfield",
+      "prefill": "mazda 3 2018"
+    },
+    "maxItems": {
+      "title": "Cantidad de vehículos",
+      "type": "integer",
+      "description": "Cuántos anuncios devolver en total, repartidos entre las fuentes. Menos resultados = menos páginas descargadas.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50
+    },
+    "vehicleType": {
+      "title": "Tipo",
+      "type": "string",
+      "description": "Automático detecta si la marca/modelo es carro o moto.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "carro",
+        "moto"
+      ],
+      "enumTitles": [
+        "Automático",
+        "Carro / camioneta",
+        "Moto"
+      ],
+      "default": "auto"
+    },
+    "minYear": {
+      "title": "Año mínimo",
+      "type": "integer",
+      "description": "También se puede escribir en el texto (\"2015-2020\").",
+      "minimum": 1950,
+      "maximum": 2030
+    },
+    "maxYear": {
+      "title": "Año máximo",
+      "type": "integer",
+      "description": "También se puede escribir en el texto.",
+      "minimum": 1950,
+      "maximum": 2030
+    },
+    "minPrice": {
+      "title": "Precio mínimo (COP)",
+      "type": "integer",
+      "description": "Precio mínimo en pesos.",
+      "minimum": 0
+    },
+    "maxPrice": {
+      "title": "Precio máximo (COP)",
+      "type": "integer",
+      "description": "Precio máximo en pesos.",
+      "minimum": 0
+    },
+    "maxMileageKm": {
+      "title": "Kilometraje máximo",
+      "type": "integer",
+      "description": "Kilometraje máximo.",
+      "minimum": 0
+    },
+    "condition": {
+      "title": "Estado",
+      "type": "string",
+      "description": "Nuevos, usados o ambos.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "usado",
+        "nuevo"
+      ],
+      "enumTitles": [
+        "Todos",
+        "Usados",
+        "Nuevos"
+      ],
+      "default": "all"
+    },
+    "cities": {
+      "title": "Ciudades",
+      "type": "array",
+      "description": "Solo estas ciudades o departamentos (ej: Bogotá, Antioquia). Vacío = todo el país.",
+      "editor": "stringList"
+    },
+    "sortBy": {
+      "title": "Orden",
+      "type": "string",
+      "description": "Mezclado alterna las fuentes para que ninguna domine.",
+      "editor": "select",
+      "enum": [
+        "mixed",
+        "price_asc",
+        "price_desc",
+        "year_desc",
+        "mileage_asc"
+      ],
+      "enumTitles": [
+        "Mezclado por fuente",
+        "Precio: menor a mayor",
+        "Precio: mayor a menor",
+        "Año: más nuevo",
+        "Kilometraje: menor"
+      ],
+      "default": "mixed"
+    },
+    "sources": {
+      "title": "Fuentes",
+      "type": "array",
+      "description": "Marketplaces con anuncios propios y precio exacto. Vacío = todas.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "carroya",
+          "vendetunave",
+          "autocosmos"
+        ],
+        "enumTitles": [
+          "Carroya",
+          "Vendetunave",
+          "Autocosmos"
+        ]
+      },
+      "default": [
+        "carroya",
+        "vendetunave",
+        "autocosmos"
+      ],
+      "sectionCaption": "Fuentes y costo"
+    },
+    "residentialFallback": {
+      "title": "Usar proxy residencial solo si un portal bloquea",
+      "type": "boolean",
+      "description": "Primero se intenta sin proxy y luego con el proxy de datacenter (incluido en el plan). El residencial (cobrado por GB) solo se usa si un portal bloquea ambos.",
+      "default": true
+    },
+    "maxResidentialMB": {
+      "title": "Tope de proxy residencial por búsqueda (MB)",
+      "type": "integer",
+      "description": "Límite duro de tráfico residencial por ejecución. 3 MB ≈ USD 0,02.",
+      "minimum": 0,
+      "maximum": 200,
+      "default": 3
+    },
+    "cacheHours": {
+      "title": "Caché (horas)",
+      "type": "integer",
+      "description": "Si se repite la misma búsqueda dentro de este tiempo se responde desde caché, sin consultar portales. 0 = desactivado.",
+      "minimum": 0,
+      "maximum": 168,
+      "default": 6
+    }
+  },
+  "required": [
+    "query"
+  ]
+}

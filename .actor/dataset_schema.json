@@ -1,0 +1,25 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Vehículos",
+      "transformation": {
+        "fields": ["image", "title", "year", "price", "mileage_km", "city", "source_name", "url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "image": { "label": "Foto", "format": "image" },
+          "title": { "label": "Anuncio", "format": "text" },
+          "year": { "label": "Año", "format": "number" },
+          "price": { "label": "Precio (COP)", "format": "number" },
+          "mileage_km": { "label": "Km", "format": "number" },
+          "city": { "label": "Ciudad", "format": "text" },
+          "source_name": { "label": "Fuente", "format": "text" },
+          "url": { "label": "Enlace", "format": "link" }
+        }
+      }
+    }
+  }
+}

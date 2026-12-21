@@ -1,0 +1,4 @@
+apify>=4.4,<5
+curl_cffi>=0.16
+beautifulsoup4>=4.12
+lxml>=5.0

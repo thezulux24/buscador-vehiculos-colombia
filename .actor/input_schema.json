@@ -114,32 +114,61 @@
     "sources": {
       "title": "Fuentes",
       "type": "array",
-      "description": "Marketplaces con anuncios propios y precio exacto. Vacío = todas.",
+      "description": "Vacío = todas: marketplaces (Carroya, Vendetunave, Autocosmos) + concesionarios, vendedores de flota y Bancolombia Tu360. Elegir pocas hace la búsqueda más rápida.",
       "editor": "select",
       "items": {
         "type": "string",
         "enum": [
           "carroya",
           "vendetunave",
-          "autocosmos"
+          "autocosmos",
+          "usados_renting",
+          "autoland",
+          "casatoro",
+          "wcar",
+          "vardi_usados",
+          "autonal",
+          "usados_multimarca",
+          "autoexpo",
+          "carmax_colombia",
+          "automax",
+          "loscoches",
+          "autoniza",
+          "automarcali",
+          "motai",
+          "digimotos",
+          "tumotoenlaweb",
+          "tu360movilidad"
         ],
         "enumTitles": [
           "Carroya",
           "Vendetunave",
-          "Autocosmos"
+          "Autocosmos",
+          "Usados Renting Colombia",
+          "Autoland",
+          "Casatoro Usados",
+          "Wcar",
+          "Vardi Autos Usados",
+          "Autonal",
+          "Usados Multimarca",
+          "Autoexpo",
+          "Carmax Colombia",
+          "Automax",
+          "Los Coches",
+          "Autoniza Seminuevos",
+          "Automarcali Usados",
+          "Motai",
+          "Digimotos",
+          "Tumotoenlaweb",
+          "Tu360Movilidad (Bancolombia)"
         ]
       },
-      "default": [
-        "carroya",
-        "vendetunave",
-        "autocosmos"
-      ],
       "sectionCaption": "Fuentes y costo"
     },
     "residentialFallback": {
       "title": "Usar proxy residencial solo si un portal bloquea",
       "type": "boolean",
-      "description": "Primero se intenta sin proxy y luego con el proxy de datacenter (incluido en el plan). El residencial (cobrado por GB) solo se usa si un portal bloquea ambos.",
+      "description": "Primero se intenta sin proxy y luego con el proxy de datacenter (incluido en el plan). El residencial (cobrado por GB) solo se usa si una fuente bloquea ambos.",
       "default": true
     },
     "maxResidentialMB": {
@@ -157,6 +186,22 @@
       "minimum": 0,
       "maximum": 168,
       "default": 6
+    },
+    "inventoryCacheHours": {
+      "title": "Caché de inventarios de concesionarios (horas)",
+      "type": "integer",
+      "description": "Cada inventario de concesionario se descarga como máximo una vez en este periodo y lo comparten todas las búsquedas. 0 = siempre descargar.",
+      "minimum": 0,
+      "maximum": 168,
+      "default": 12
+    },
+    "sourceTimeoutSecs": {
+      "title": "Tiempo máximo por fuente (s)",
+      "type": "integer",
+      "description": "Una fuente que tarde más se omite y la búsqueda sigue con las demás.",
+      "minimum": 10,
+      "maximum": 600,
+      "default": 120
     }
   },
   "required": [

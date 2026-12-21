@@ -172,15 +172,15 @@ class Fetcher:
     stats: dict[str, dict[str, int]] = field(default_factory=dict)
     _tier_for: dict[str, int] = field(default_factory=dict)
     _rotation: dict[str, int] = field(default_factory=dict)
-    _sessions: dict[tuple[str, str, str, int], AsyncSession] = field(default_factory=dict)
+    _sessions: dict[tuple[str, str, str, int, bool], AsyncSession] = field(default_factory=dict)
 
     def rotate(self, source: str) -> None:
         """Next requests of this source use a new proxy IP (for soft blocks served as empty pages)."""
         self._rotation[source] = self._rotation.get(source, 0) + 1
 
-    async def _session(self, tier: str, source: str, impersonate: str) -> AsyncSession | None:
+    async def _session(self, tier: str, source: str, impersonate: str, verify: bool) -> AsyncSession | None:
         rot = self._rotation.get(source, 0)
-        key = (tier, source, impersonate, rot)
+        key = (tier, source, impersonate, rot, verify)
         if key not in self._sessions:
             proxy = None
             if tier != "direct":
@@ -188,7 +188,7 @@ class Fetcher:
                 if not proxy:
                     return None
             self._sessions[key] = AsyncSession(
-                impersonate=impersonate, headers=HEADERS, timeout=30, proxy=proxy, max_clients=6
+                impersonate=impersonate, headers=HEADERS, timeout=30, proxy=proxy, max_clients=6, verify=verify
             )
         return self._sessions[key]
 
@@ -199,8 +199,10 @@ class Fetcher:
         *,
         method: str = "GET",
         json_body: Any = None,
+        data: Any = None,
         headers: dict[str, str] | None = None,
         impersonate: str = "chrome",
+        verify: bool = True,
     ):
         """Return the first unblocked response, or None if every allowed tier is blocked or failing."""
         st = self.stats.setdefault(source, {"requests": 0, "blocked": 0, "bytes": 0, "residential_bytes": 0})
@@ -209,12 +211,12 @@ class Fetcher:
             tier = TIERS[i]
             if tier == "residential" and self.residential_bytes >= self.residential_budget_bytes:
                 break
-            session = await self._session(tier, source, impersonate)
+            session = await self._session(tier, source, impersonate, verify)
             if session is None:
                 continue
             try:
                 if method == "POST":
-                    resp = await session.post(url, json=json_body, headers=headers)
+                    resp = await session.post(url, json=json_body, data=data, headers=headers)
                 else:
                     resp = await session.get(url, headers=headers)
             except Exception:

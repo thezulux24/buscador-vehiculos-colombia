@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "buscador-vehiculos-colombia",
   "title": "Buscador de vehículos Colombia",
-  "description": "Escribe un vehículo (ej: \"mazda 3 2018\") y obtén N anuncios de Carroya, Vendetunave y Autocosmos. HTTP-only, solo descarga las páginas necesarias.",
+  "description": "Escribe un vehículo (ej: \"mazda 3 2018\") y obtén N anuncios de 20 fuentes de Colombia: Carroya, Vendetunave, Autocosmos, Bancolombia Tu360, Renting Colombia y concesionarios. HTTP-only y barato.",
   "version": "2.0",
   "buildTag": "latest",
   "input": "./input_schema.json",
